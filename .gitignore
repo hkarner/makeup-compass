@@ -1,0 +1,16 @@
+# macOS metadata
+.DS_Store
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+# JavaScript / future static deployment artifacts
+node_modules/
+dist/
+.vercel/

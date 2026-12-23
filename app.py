@@ -214,6 +214,9 @@ if submitted:
     st.session_state["submitted"] = True
     st.session_state["subq_done"] = False
     st.session_state["profile"] = None  # clear any previous profile
+    # Discard follow-up answers from the previous quiz submission.
+    for key in ("deep_set_subtype", "hooded_subtype", "dark_circle_location", "lid_discoloration"):
+        st.session_state.pop(key, None)
 
 if st.session_state.get("submitted"):
     inputs = st.session_state["quiz_inputs"]
