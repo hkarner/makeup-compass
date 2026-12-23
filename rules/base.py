@@ -45,7 +45,7 @@ def get_base(depth, undertone, coverage):
             "before committing."
         )
 
-    cov = coverage_text.get(coverage, coverage_text["skin-like"])
+    cov = coverage_text.get("skip" if coverage == "none" else coverage, coverage_text["skin-like"])
     codes = undertone_key.get(undertone, undertone_key["neutral"])
 
     return (
