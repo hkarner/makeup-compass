@@ -76,12 +76,30 @@ function follow(){
  main.innerHTML='<div class="page-title"><h1>One more thing…</h1><span class="status">'+active.length+' quick follow-up'+(active.length===1?'':'s')+'</span></div><p class="lead">These answers help refine placement advice for your eye anatomy.</p><form class="quiz-form" id="follow-form">'+active.map(renderQuestion).join('')+'<div class="actions"><button type="button" class="secondary" data-action="edit">← Back to questions</button><button type="submit" class="primary">View My Results →</button></div></form>';
  document.querySelector('#follow-form').addEventListener('submit',e=>{e.preventDefault();guide=calc(answers);quizStage='results';show('quiz')});
 }
-function referenceBlocks(items){
+// Reuse the same artwork as the quiz and results wherever the reference explains that topic.
+const referenceIcons={
+ 'The Vein Test (for undertone)':'base',
+ 'The Paper Test (for undertone)':'base',
+ 'Undertone — warm, neutral, cool':'base',
+ 'Skin Depth — the 1–5 scale':'base',
+ 'Contrast Level':'eyes',
+ 'Coverage':'base',
+ 'Eye Shapes':'eyes',
+ 'Dark Circles':'undereye',
+ 'Lip Types':'lips',
+ 'How to Read Product Labels':'store',
+ 'Mascara — formulas, curl, and application':'mascara'
+};
+function referenceBlocks(items, useIcons=false){
  return items.map(o=>{
   if(o.type==='title')return '<h1>'+esc(o.text.replace(/^\S+\s+/,''))+'</h1>';
   if(o.type==='subheader')return '<h2>'+esc(o.text)+'</h2>';
   if(o.type==='caption')return '<p class="lead">'+inline(o.text)+'</p>';
-  if(o.type==='detail')return '<details><summary>'+esc(o.title)+'</summary><div class="detail-body">'+md(o.text)+'</div></details>';
+  if(o.type==='detail'){
+   const title=useIcons?o.title.replace(/^\S+\s+/,''):o.title;
+   const icon=useIcons&&referenceIcons[title];
+   return '<details'+(useIcons?' class="reference-topic"':'')+'><summary>'+(icon?img(icon,'','reference-icon'):'')+'<span>'+esc(title)+'</span></summary><div class="detail-body">'+md(o.text)+'</div></details>';
+  }
   if(o.type==='divider')return '<hr>';
   return md(o.text);
  }).join('');
@@ -107,7 +125,7 @@ function download(name,txt){
 function show(page){
  current=page;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(page==='home')home();
- else if(page==='reference')main.innerHTML='<div class="reference-content">'+referenceBlocks(reference)+'</div>';
+ else if(page==='reference')main.innerHTML='<div class="reference-content">'+referenceBlocks(reference,true)+'</div>';
  else if(page==='about')main.innerHTML='<div class="reference-content">'+img('about_makeup_compass_banner','About Makeup Compass','reference-banner')+referenceBlocks(about)+'</div>';
  else if(quizStage==='follow')follow();
  else if(quizStage==='results')results();
